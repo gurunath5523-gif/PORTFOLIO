@@ -60,3 +60,121 @@ footer{text-align:center;padding:30px;color:var(--mut)}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(201,169,92,.2)}}
 @media(max-width:760px){#menu{display:block}nav ul{display:none;position:absolute;top:100%;left:0;width:100%;flex-direction:column;background:var(--bg);padding:20px 6%}nav ul.open{display:flex}.cta{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+body{cursor:none;overflow-x:hidden}
+body.loading{overflow:hidden}
+a,button{cursor:none}
+#intro{position:fixed;inset:0;background:#05070a;z-index:999;display:grid;place-items:center;transition:clip-path 1.4s cubic-bezier(.77,0,.18,1),opacity .6s 1s;clip-path:inset(0 0 0 0)}
+#intro.done{clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none}
+.intro-inner{text-align:center}
+.ring{width:130px;height:130px;margin:auto;border-radius:50%;border:2px solid transparent;border-top-color:var(--gold);border-bottom-color:var(--acc);display:grid;place-items:center;animation:spin 1.4s linear infinite}
+.ring span{font:italic 2.4rem Georgia,serif;color:var(--gold);animation:spin 1.4s linear infinite reverse}
+#pct{margin-top:20px;font-size:1.2rem;letter-spacing:.4em;color:var(--mut)}
+#pct::after{content:"%"}
+.loadbar{width:220px;height:2px;background:#222;margin:14px auto 0}
+.loadbar i{display:block;height:100%;width:0;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.letterbox{position:fixed;left:0;width:100%;height:9vh;background:#000;z-index:90;transition:height 1.6s 2.6s cubic-bezier(.7,0,.2,1)}
+.letterbox.top{top:0}.letterbox.bot{bottom:0}
+body.ready .letterbox{height:0}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;z-index:80;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .8s steps(6) infinite}
+#spot{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(201,169,92,.09),transparent 60%)}
+#cursor{position:fixed;width:14px;height:14px;border:2px solid var(--gold);border-radius:50%;z-index:1000;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s}
+#cursor.big{width:54px;height:54px;background:rgba(201,169,92,.15)}
+.hero{position:relative;overflow:hidden;perspective:900px}
+.hero>*{position:relative;z-index:2}
+.rays{position:absolute!important;inset:-20%;z-index:1!important;background:conic-gradient(from 0deg at 50% 40%,transparent 0 8%,rgba(201,169,92,.10) 10%,transparent 14% 30%,rgba(88,166,255,.08) 33%,transparent 37% 60%,rgba(201,169,92,.08) 63%,transparent 67%);animation:spin 40s linear infinite;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%)}
+.orb{position:absolute!important;border-radius:50%;filter:blur(90px);z-index:1!important}
+.o1{width:380px;height:380px;background:rgba(201,169,92,.25);top:8%;left:8%;animation:drift 14s ease-in-out infinite}
+.o2{width:340px;height:340px;background:rgba(88,166,255,.2);bottom:8%;right:8%;animation:drift 18s ease-in-out infinite reverse}
+.eyebrow{letter-spacing:.6em;color:var(--gold);font-size:.85rem;opacity:0;animation:eyebrow 2s 3.4s forwards}
+.name{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:.95;margin:18px 0 6px;font-size:clamp(3rem,13vw,10rem);letter-spacing:.04em;text-transform:uppercase;transform-style:preserve-3d;transition:transform .15s}
+.name .line{display:block;position:relative;background:linear-gradient(100deg,#7a6230 0%,#f6e3a1 25%,#fff 45%,#c9a95c 60%,#f6e3a1 80%,#7a6230 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nameIn 2.2s 3.2s cubic-bezier(.2,.9,.2,1) both,gold 6s 5.4s linear infinite;filter:drop-shadow(0 0 30px rgba(201,169,92,.35))}
+.name .second{font-size:.6em;animation-delay:3.6s,5.8s;font-style:italic}
+.name .line::before{content:attr(data-text);position:absolute;left:0;top:0;width:100%;color:rgba(88,166,255,.5);-webkit-text-fill-color:rgba(88,166,255,.5);z-index:-1;opacity:0;animation:glitch 6s 6s infinite}
+.name .line::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.7) 50%,transparent 60%);background-size:250% 100%;mix-blend-mode:overlay;animation:sweep 5s 5.5s infinite;-webkit-mask:none}
+.rule{width:min(420px,70%);height:2px;margin:14px auto 22px;background:rgba(255,255,255,.08);overflow:hidden}
+.rule i{display:block;height:100%;width:0;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:grow 1.6s 4.2s forwards}
+.hero .typing,.hero .sub,.hero .cta,.hero .scroll{opacity:0;animation:up 1.2s forwards}
+.hero .typing{animation-delay:4.4s;font-size:1.6rem}.hero .sub{animation-delay:4.7s}.hero .cta{animation-delay:5s}.hero .scroll{animation-delay:5.4s}
+.scroll{width:26px;height:44px;border:2px solid var(--gold);border-radius:20px;margin-top:40px;display:block}
+.scroll span{display:block;width:4px;height:8px;background:var(--gold);border-radius:3px;margin:8px auto;animation:wheel 1.6s infinite}
+.marquee{overflow:hidden;border-block:1px solid #30363d;background:rgba(0,0,0,.4);padding:16px 0;white-space:nowrap}
+.track{display:inline-block;animation:marq 30s linear infinite}
+.track span{margin:0 26px;font-size:1.2rem;letter-spacing:.3em;color:var(--mut)}
+.track span:nth-child(even){color:var(--gold)}
+.reveal{filter:blur(12px);transition:1.3s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{filter:none}
+.card::before{content:"";position:absolute;inset:0;border-radius:16px;background:radial-gradient(300px circle at var(--cx,50%) var(--cy,50%),rgba(201,169,92,.18),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.stagger>*{opacity:0;transform:translateY(30px) scale(.95);transition:.8s}
+.show .stagger>*,.show.stagger>*{opacity:1;transform:none}
+.chips span{opacity:0;transform:scale(.7)}
+.show .chips span{animation:pop .6s forwards}
+h2{letter-spacing:.05em;text-transform:uppercase;font-family:Georgia,serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-4%)}60%{transform:translate(-3%,5%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
+@keyframes drift{50%{transform:translate(60px,-40px) scale(1.2)}}
+@keyframes eyebrow{from{opacity:0;letter-spacing:1.4em}to{opacity:1;letter-spacing:.6em}}
+@keyframes nameIn{from{opacity:0;transform:translateZ(-400px) scale(1.4);letter-spacing:.5em;filter:blur(30px) drop-shadow(0 0 0 transparent)}to{opacity:1;transform:none;letter-spacing:.04em;filter:blur(0) drop-shadow(0 0 30px rgba(201,169,92,.35))}}
+@keyframes gold{to{background-position:-250% 0}}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-150% 0}}
+@keyframes glitch{0%,92%,100%{opacity:0;transform:none}93%{opacity:1;transform:translate(-6px,2px)}95%{opacity:1;transform:translate(6px,-2px)}97%{opacity:0}}
+@keyframes grow{to{width:100%}}
+@keyframes wheel{to{transform:translateY(16px);opacity:0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes pop{to{opacity:1;transform:none}}
+@media(max-width:760px){body,a,button{cursor:auto}#cursor,#spot{display:none}}
+
+body{font-family:'Space Grotesk','Segoe UI',sans-serif;font-weight:400;letter-spacing:.005em}
+h1,h2,h3,.logo,.badge{font-family:'Playfair Display',Georgia,serif}
+.eyebrow,.tag,.meta,.stats span,#skip,.intro-role,.track span,nav ul a,footer,.bar label{font-family:'JetBrains Mono',monospace}
+nav ul a{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+.name{font-family:'Playfair Display',serif;font-weight:900;letter-spacing:-.01em}
+.name .second{font-weight:500;letter-spacing:.02em}
+.eyebrow{font-size:.75rem;font-weight:500}
+.typing{font-family:'Playfair Display',serif;font-style:italic;font-weight:500}
+.sub{font-weight:300;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.btn{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;border-radius:2px}
+.card{border-radius:4px}.card::before{border-radius:4px}
+.card h3{font-size:1.35rem;font-weight:700}
+.stats b{font-family:'Playfair Display',serif;font-weight:900}
+.meta,.stats span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+body{counter-reset:sec}
+section{position:relative;counter-increment:sec}
+section h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;text-transform:none;letter-spacing:-.01em;display:block}
+section h2::before{content:"0" counter(sec) " / ";display:block;font:500 .75rem 'JetBrains Mono',monospace;letter-spacing:.3em;color:var(--gold);margin-bottom:8px}
+section h2::after{width:90px}
+section::after{content:counter(sec,decimal-leading-zero);position:absolute;right:2%;top:40px;font:900 clamp(6rem,18vw,14rem)/1 'Playfair Display',serif;color:transparent;-webkit-text-stroke:1px rgba(201,169,92,.14);pointer-events:none;z-index:-1;transform:translateY(var(--py,0))}
+.lead{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.5;font-weight:300;color:#fff}
+.lead .w{opacity:.18;transition:opacity .5s}.lead .w.on{opacity:1}
+.bigword{position:absolute!important;z-index:0!important;font:900 clamp(8rem,30vw,28rem)/1 'Playfair Display',serif;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;animation:bw 14s ease-in-out infinite;pointer-events:none}
+@keyframes bw{50%{letter-spacing:.06em;-webkit-text-stroke-color:rgba(201,169,92,.18)}}
+.hl{position:relative;display:inline-block}
+.char{display:inline-block;transition:transform .35s cubic-bezier(.2,.9,.3,1.6),color .3s}
+.char:hover{transform:translateY(-10px) rotate(-6deg);color:var(--gold)}
+/* intro */
+#intro{background:radial-gradient(circle at 50% 50%,#10151d,#030406 70%)}
+.intro-inner{position:relative;width:100%;height:100%;display:grid;place-items:center}
+.intro-inner>*{grid-area:1/1}
+.words{font:italic 700 clamp(2.4rem,8vw,6rem) 'Playfair Display',serif;height:1.3em;overflow:hidden;text-align:center;color:#e6edf3}
+.words span{display:block;opacity:0;transform:translateY(100%);animation:wordIn 1.1s forwards;position:absolute;left:0;right:0}
+.words span:nth-child(1){animation-delay:.3s}.words span:nth-child(2){animation-delay:1.1s}.words span:nth-child(3){animation-delay:1.9s}
+.words{position:relative;animation:fadeOut .5s 2.9s forwards}
+.intro-name{font:900 clamp(2.6rem,10vw,8rem)/1 'Playfair Display',serif;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .04em;padding:0 5%}
+.intro-name .l{opacity:0;transform:translateY(60px) rotateX(-90deg);filter:blur(12px);background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;animation:letterIn 1s forwards}
+.intro-role{align-self:end;margin-bottom:22vh;letter-spacing:.5em;font-size:.75rem;color:var(--mut);text-transform:uppercase;opacity:0;animation:fadeIn 1s 4.2s forwards;transform:translateY(7rem)}
+.intro-line{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);align-self:center;transform:translateY(5.5rem);animation:grow2 1.4s 3.6s forwards}
+#skip{position:absolute;right:5%;bottom:6%;z-index:3;background:none;border:1px solid #30363d;color:var(--mut);padding:8px 16px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;transition:.3s}
+#skip:hover{color:var(--gold);border-color:var(--gold)}
+@keyframes wordIn{0%{opacity:0;transform:translateY(100%);filter:blur(10px)}30%,70%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-100%);filter:blur(10px)}}
+@keyframes letterIn{to{opacity:1;transform:none;filter:none}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes grow2{to{width:min(420px,60vw)}}
+/* hero timings relative to ready */
+body:not(.ready) .hero *{animation-play-state:paused!important}
+body.ready .letterbox{transition-delay:.2s}
+.eyebrow{animation-delay:.4s}
+.name .line{animation-delay:.3s,2.6s}.name .second{animation-delay:.7s,3s}
+.rule i{animation-delay:1.4s}
+.hero .typing{animation-delay:1.7s}.hero .sub{animation-delay:2s}.hero .cta{animation-delay:2.3s}.hero .scroll{animation-delay:2.6s}
