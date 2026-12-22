@@ -34,3 +34,33 @@ size();addEventListener("resize",size);
   for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);
    if(d<120){x.strokeStyle=`rgba(88,166,255,${.25*(1-d/120)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
  requestAnimationFrame(draw)})();
+
+document.body.classList.add("loading");
+(function(){const box=$(".intro-name");
+ "GURUNATHAN S".split("").forEach((ch,i)=>{const s=document.createElement("span");s.className="l";s.textContent=ch===" "?"\u00a0":ch;s.style.animationDelay=(2.9+i*.07)+"s";box.appendChild(s)});
+ let fin=false;const end=()=>{if(fin)return;fin=true;$("#intro").classList.add("done");document.body.classList.remove("loading");document.body.classList.add("ready")};
+ setTimeout(end,5600);$("#skip").onclick=end})();
+const cur=$("#cursor");
+addEventListener("mousemove",e=>{cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";
+ document.documentElement.style.setProperty("--mx",e.clientX+"px");document.documentElement.style.setProperty("--my",e.clientY+"px");
+ const nm=$(".name");if(nm&&scrollY<innerHeight){const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+  nm.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`;
+  $$(".orb").forEach((o,i)=>o.style.translate=`${x*(i?-60:60)}px ${y*(i?-60:60)}px`)}});
+$$("a,button,.card").forEach(el=>{el.addEventListener("mouseenter",()=>cur.classList.add("big"));el.addEventListener("mouseleave",()=>cur.classList.remove("big"))});
+$$(".magnetic").forEach(el=>{el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();
+ el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`});
+ el.addEventListener("mouseleave",()=>el.style.transform="")});
+$$(".card").forEach(el=>el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect();
+ el.style.setProperty("--cx",e.clientX-r.left+"px");el.style.setProperty("--cy",e.clientY-r.top+"px")}));
+$$(".stats,.grid,.chips,.timeline,.bars").forEach(g=>{g.classList.add("stagger");[...g.children].forEach((c,i)=>c.style.transitionDelay=i*.12+"s");
+ if(g.classList.contains("chips"))[...g.children].forEach((c,i)=>c.style.animationDelay=i*.12+"s")});
+addEventListener("scroll",()=>{const h=$(".hero");if(scrollY<innerHeight){h.style.setProperty("--s",scrollY);
+ $(".name").parentElement.style.opacity=1-scrollY/(innerHeight*.9)}});
+
+$$(".lead").forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(" ")});
+$$("section h2").forEach(h=>{const t=h.textContent;h.innerHTML=[...t].map(c=>c===" "?" ":`<span class="char">${c}</span>`).join("")});
+function textScroll(){$$(".lead").forEach(p=>{const r=p.getBoundingClientRect(),prog=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.3)));
+ const ws=p.querySelectorAll(".w");ws.forEach((w,i)=>w.classList.toggle("on",i/ws.length<prog))});
+ $$("section").forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty("--py",(-r.top*.12)+"px")});
+ const bw=$(".bigword");if(bw&&scrollY<innerHeight)bw.style.translate=`0 ${scrollY*.25}px`}
+addEventListener("scroll",textScroll);textScroll();
